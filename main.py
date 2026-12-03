@@ -95,7 +95,8 @@ def info():
         return err("শুধু টিকটকের লিংক দিন", 400)
     try:
         data = extract(url)
-    except Exception:
+    except Exception as e:
+        app.logger.error("EXTRACT_ERR: %s", e)
         return err("ভিডিও পাওয়া যায়নি। লিংক ঠিক আছে কিনা দেখুন", 400)
     data.pop("headers")
     data.pop("video_url")
@@ -111,7 +112,8 @@ def download():
         return err("শুধু টিকটকের লিংক দিন", 400)
     try:
         data = extract(url)
-    except Exception:
+    except Exception as e:
+        app.logger.error("EXTRACT_ERR: %s", e)
         return err("ভিডিও পাওয়া যায়নি", 400)
 
     def gen():
