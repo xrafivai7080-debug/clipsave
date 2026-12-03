@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ক্লিপসেভ – সহজে ভিডিও ডাউনলোড</title>
+<meta name="description" content="টিকটক ভিডিওর লিংক দিন, কয়েক সেকেন্ডে ডাউনলোড করুন। কোনো অ্যাপ বা লগইন লাগবে না।">
+<link rel="canonical" href="__BASE__/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ক্লিপসেভ – সহজে ভিডিও ডাউনলোড">
+<meta property="og:description" content="টিকটক ভিডিওর লিংক দিন, কয়েক সেকেন্ডে ডাউনলোড করুন।">
+<meta property="og:url" content="__BASE__/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fafafb;--fg:#15151a;--muted:#6b6b76;--card:#fff;--line:#e6e6ec;--accent:#fe2c55;--accent2:#7b2cff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f0f13;--fg:#f2f2f5;--muted:#9a9aa6;--card:#1a1a20;--line:#2a2a33}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{padding:16px 0;font-weight:700;font-size:1.25rem}
+header span{color:var(--accent)}
+.hero{text-align:center;padding:28px 0 8px}
+.hero h1{font-size:clamp(1.6rem,6vw,2.4rem);margin:0 0 8px;line-height:1.25}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:0}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:22px}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px 18px;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+button.ghost{background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+button:disabled{opacity:.6}
+.err{color:var(--accent);margin:12px 0 0;min-height:1.4em}
+.result{display:none;margin-top:14px;gap:14px}
+.result img{width:110px;border-radius:10px;object-fit:cover;align-self:flex-start}
+.result .meta{flex:1;min-width:0}
+.result .t{margin:0 0 4px;font-weight:600;overflow-wrap:anywhere}
+.result .u{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+a.dl{display:inline-block;padding:12px 18px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+h2{font-size:1.25rem;margin:36px 0 12px}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-bottom:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+footer{margin-top:40px;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>🎬 ক্লিপ<span>সেভ</span></header>
+
+<section class="hero">
+<h1>ভিডিও ডাউনলোড করুন <em>এক ট্যাপে</em></h1>
+<p>লিংক পেস্ট করুন, কয়েক সেকেন্ডে ভিডিও ফোনে সেভ হয়ে যাবে।</p>
+</section>
+
+<section class="tool">
+<div class="row">
+<input id="url" placeholder="টিকটক ভিডিওর লিংক পেস্ট করুন" inputmode="url" autocomplete="off">
+<button class="ghost" id="paste" type="button">পেস্ট</button>
+</div>
+<button id="go" type="button" style="width:100%;margin-top:10px">ভিডিও খুঁজুন</button>
+<p class="err" id="err" role="alert"></p>
+<div class="result" id="result">
+<img id="thumb" alt="">
+<div class="meta">
+<p class="t" id="title"></p>
+<p class="u" id="uploader"></p>
+<a class="dl" id="dl">⬇ ডাউনলোড করুন</a>
+</div>
+</div>
+</section>
+
+<h2>কীভাবে কাজ করে</h2>
+<section class="steps">
+<div class="step"><b>১</b><br>টিকটক অ্যাপে ভিডিওর <strong>Share → Copy link</strong> চাপুন।</div>
+<div class="step"><b>২</b><br>এখানে লিংক পেস্ট করে <strong>খুঁজুন</strong> চাপুন।</div>
+<div class="step"><b>৩</b><br><strong>ডাউনলোড করুন</strong> চাপলেই ভিডিও সেভ হবে।</div>
+</section>
+
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>এটা কি বিনামূল্যে?</summary><p>হ্যাঁ, কোনো লগইন বা অ্যাপ ইনস্টল ছাড়াই ব্যবহার করা যায়।</p></details>
+<details><summary>ডাউনলোড হচ্ছে না কেন?</summary><p>লিংকটা সম্পূর্ণ কপি হয়েছে কিনা দেখুন। ভিডিও প্রাইভেট বা মুছে ফেলা হলে ডাউনলোড হবে না। কিছুক্ষণ পর আবার চেষ্টা করুন।</p></details>
+<details><summary>ভিডিও কোথায় সেভ হয়?</summary><p>ব্রাউজারের ডাউনলোড ফোল্ডারে। Android-এ সাধারণত Downloads বা গ্যালারিতে পাবেন।</p></details>
+
+<footer>
+শুধু নিজের ভিডিও অথবা যে ভিডিও ডাউনলোডের অনুমতি আছে, সেগুলোই ব্যবহার করুন। ভিডিওর কপিরাইট মূল নির্মাতার। এই সাইটের সঙ্গে টিকটকের কোনো সম্পর্ক নেই।
+</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const setBusy = b => { $("go").disabled = b; $("go").textContent = b ? "অপেক্ষা করুন..." : "ভিডিও খুঁজুন"; };
+
+$("paste").onclick = async () => {
+  try { $("url").value = await navigator.clipboard.readText(); }
+  catch (e) { $("err").textContent = "পেস্ট করতে ইনপুট বক্সে চেপে ধরে Paste দিন"; }
+};
+
+$("go").onclick = async () => {
+  const url = $("url").value.trim();
+  $("err").textContent = ""; $("result").style.display = "none";
+  if (!url) { $("err").textContent = "আগে লিংক দিন"; return; }
+  setBusy(true);
+  try {
+    const r = await fetch("/api/info?url=" + encodeURIComponent(url));
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || "সমস্যা হয়েছে, আবার চেষ্টা করুন");
+    $("thumb").src = d.thumbnail || "";
+    $("title").textContent = d.title || "ভিডিও";
+    $("uploader").textContent = d.uploader ? "@" + d.uploader : "";
+    $("dl").href = "/api/download?url=" + encodeURIComponent(url);
+    $("result").style.display = "flex";
+  } catch (e) { $("err").textContent = e.message; }
+  setBusy(false);
+};
+$("url").addEventListener("keydown", e => { if (e.key === "Enter") $("go").click(); });
+</script>
+</body>
+</html>
